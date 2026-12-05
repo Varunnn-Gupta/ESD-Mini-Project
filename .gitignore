@@ -1,0 +1,12 @@
+.env
+.env.local
+application-local.properties.example
+backend/src/main/resources/
+application.properties
+db/*.local.sql
+backend/target/
+frontend/node_modules/
+frontend/dist/
+.idea/
+.vscode/
+*.iml
