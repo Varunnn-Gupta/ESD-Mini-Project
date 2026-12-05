@@ -23,13 +23,20 @@ salary to one or several faculty members.
 
 ## Roles and how they are decided
 
-The signed-in Google email is matched to a row in `employee`. The employee's department decides the role:
+The signed-in Google email is matched to a row in `employees`. The employee's department decides the role:
 
 | Department | Role |
 |---|---|
 | Accounts | ADMIN |
 | Faculty | USER |
 | anything else, or an unknown email | rejected (403) |
+
+## Database
+
+Table and column names follow the shared Academic-ERP schema: `departments`, `employees` and
+`employee_salary`. Three columns are additions for this feature: `employees.base_salary`,
+`employee_salary.pay_month` and `employee_salary.disbursed_by`. A unique key on
+`(employee_id, pay_month)` prevents paying the same person twice for one month.
 
 ## Project structure
 

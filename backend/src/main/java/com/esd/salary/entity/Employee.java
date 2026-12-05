@@ -8,7 +8,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "employee")
+@Table(name = "employees")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -31,8 +31,11 @@ public class Employee {
     @Column(name = "title")
     private String title;
 
+    @Column(name = "photograph_path")
+    private String photographPath;
+
     @ManyToOne(optional = false)
-    @JoinColumn(name = "department_id", nullable = false)
+    @JoinColumn(name = "department", nullable = false)
     private Department department;
 
     @Column(name = "base_salary", nullable = false, precision = 12, scale = 2)

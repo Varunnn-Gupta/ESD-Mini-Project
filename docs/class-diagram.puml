@@ -1,0 +1,47 @@
+@startuml
+title Feature 6.4 - Faculty Disburse Salary (conceptual design)
+
+hide circle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+class Department {
+  department_id : int
+  name : String
+  capacity : int
+}
+
+class Employee {
+  employee_id : int
+  first_name : String
+  last_name : String
+  email : String
+  title : String
+  photograph_path : String
+  base_salary : decimal
+}
+
+class SalaryDisbursement {
+  id : int
+  pay_month : String
+  amount : decimal
+  payment_date : datetime
+  description : String
+}
+
+Department "1" -- "*" Employee : employs
+Employee "1" -- "*" SalaryDisbursement : receives
+Employee "1" -- "*" SalaryDisbursement : disburses
+
+note bottom of SalaryDisbursement
+  Unique per (paid employee, pay_month).
+  "receives" = the faculty member paid,
+  "disburses" = the Accounts employee who paid.
+end note
+
+note bottom of Department
+  Role is derived from the department:
+  Accounts = Admin, Faculty = Normal User.
+end note
+@enduml

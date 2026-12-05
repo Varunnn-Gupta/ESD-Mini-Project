@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "salary_disbursement")
+@Table(name = "employee_salary")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,7 +17,7 @@ public class SalaryDisbursement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "disbursement_id")
+    @Column(name = "id")
     private Integer id;
 
     /** The faculty member who was paid. */
